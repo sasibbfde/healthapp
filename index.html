@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f1028" />
-  <title>Kumu & Sasi Premium Health App</title>
+  <title>Shared Health Dashboard</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root{
@@ -14,19 +14,20 @@
       --shadow:0 22px 70px rgba(0,0,0,.28);
     }
     html[data-theme="light"]{
-      --bg:#f8fafc; --bg2:#fff1f7; --card:rgba(255,255,255,.82); --card2:#ffffff;
+      --bg:#f8fafc; --bg2:#eef7ff; --card:rgba(255,255,255,.86); --card2:#ffffff;
       --text:#111827; --muted:#475569; --line:rgba(15,23,42,.12); --shadow:0 22px 60px rgba(15,23,42,.10);
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);
-      background:radial-gradient(circle at top left,#5b2cff 0,var(--bg2) 34%,var(--bg) 100%);min-height:100vh}
+      background:radial-gradient(circle at top left,#2563eb 0,var(--bg2) 35%,var(--bg) 100%);min-height:100vh}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
-      radial-gradient(circle at 80% 20%, rgba(255,106,162,.22), transparent 28%),
-      radial-gradient(circle at 20% 85%, rgba(93,220,255,.20), transparent 28%)}
+      radial-gradient(circle at 80% 20%, rgba(93,220,255,.22), transparent 28%),
+      radial-gradient(circle at 20% 85%, rgba(102,227,163,.18), transparent 28%)}
     .wrap{max-width:1280px;margin:auto;padding:24px;position:relative}
     .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:950;font-size:20px}
-    .logo{width:48px;height:48px;border-radius:18px;background:linear-gradient(135deg,var(--pink),var(--blue));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .logo{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .logo svg{width:32px;height:32px}
     .actions{display:flex;gap:10px;flex-wrap:wrap}
     button{border:0;border-radius:16px;padding:12px 16px;font-weight:850;cursor:pointer;color:#0f172a;background:linear-gradient(135deg,var(--blue),var(--green));transition:.2s}
     button:hover{transform:translateY(-1px)}
@@ -35,7 +36,7 @@
     .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}
     .glass,.card{background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:var(--shadow)}
     .intro{padding:32px;border-radius:30px;position:relative;overflow:hidden}
-    .intro:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--blue));right:-88px;top:-88px;opacity:.35;filter:blur(2px)}
+    .intro:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));right:-88px;top:-88px;opacity:.35;filter:blur(2px)}
     .badge{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.13);margin-bottom:16px;font-weight:800}
     h1{font-size:46px;line-height:1.04;margin:0 0 12px;letter-spacing:-1px}
     h2{margin:0 0 16px;font-size:22px}
@@ -45,7 +46,7 @@
     .score-big{font-size:58px;font-weight:950;letter-spacing:-2px}
     .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:18px}
     .card{padding:22px;border-radius:26px}
-    .span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+    .span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
     label{font-size:13px;color:var(--muted);font-weight:850}
     input,select,textarea{width:100%;margin-top:7px;margin-bottom:12px;border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:rgba(255,255,255,.10);color:var(--text);outline:none}
     option{color:#111}
@@ -56,9 +57,9 @@
     .kpi .num{font-size:25px;font-weight:950}.kpi .lbl{font-size:12px;color:var(--muted)}
     .person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:20px;background:rgba(255,255,255,.09);margin:10px 0;border:1px solid var(--line)}
     .avatar{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;font-weight:950;color:#101827}
-    .p1{background:linear-gradient(135deg,var(--blue),#a5f3fc)}.p2{background:linear-gradient(135deg,var(--pink),#fecdd3)}
+    .p1{background:linear-gradient(135deg,var(--blue),#a5f3fc)}.p2{background:linear-gradient(135deg,var(--green),#bbf7d0)}
     .bar{height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:8px}
-    .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--blue),var(--green))}
+    .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--green))}
     canvas{width:100%;height:270px;background:rgba(255,255,255,.055);border-radius:18px;padding:8px;border:1px solid var(--line)}
     table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
     th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
@@ -68,15 +69,25 @@
     .pill{display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--line);font-size:12px;margin:3px}
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
     .tab{padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid var(--line);cursor:pointer;font-weight:800}
-    .tab.active{background:linear-gradient(135deg,var(--pink),var(--blue));color:#0f172a}
+    .tab.active{background:linear-gradient(135deg,var(--blue),var(--green));color:#0f172a}
     .hidden{display:none}
-    @media(max-width:980px){.hero,.row{grid-template-columns:1fr}.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.kpis{grid-template-columns:1fr 1fr}h1{font-size:34px}.wrap{padding:14px}.nav{align-items:flex-start;flex-direction:column}}
+    @media(max-width:980px){.hero,.row{grid-template-columns:1fr}.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.kpis{grid-template-columns:1fr 1fr}h1{font-size:34px}.wrap{padding:14px}.nav{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="nav">
-      <div class="brand"><div class="logo">❤️</div><div>Kumu & Sasi <span class="small">Premium Health</span></div></div>
+      <div class="brand">
+        <div class="logo" aria-label="Shared Health Dashboard logo">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="34" width="9" height="18" rx="3" fill="#0f172a"/>
+            <rect x="27" y="24" width="9" height="28" rx="3" fill="#0f172a"/>
+            <rect x="44" y="14" width="9" height="38" rx="3" fill="#0f172a"/>
+            <path d="M10 25C20 16 27 22 34 16C41 10 47 8 54 9" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>Shared Health Dashboard <span class="small">Kumu & Sasi</span></div>
+      </div>
       <div class="actions">
         <button class="secondary" onclick="toggleTheme()">🌗 Theme</button>
         <button class="secondary" onclick="exportCSV()">Export CSV</button>
@@ -86,26 +97,43 @@
 
     <section class="hero">
       <div class="intro glass">
-        <div class="badge">✨ Premium Couple Health Dashboard</div>
-        <h1>Track, compare, and improve together.</h1>
-        <p>For Kumu and Sasi: daily health entries, BMI, walking, water, calories, sleep, screen time, couple healthy index, goals, weekly/monthly reports, and smart recommendations.</p>
-        <button onclick="document.getElementById('entry').scrollIntoView({behavior:'smooth'})">Add Today’s Data</button>
+        <div class="badge">📊 Personal Wellness Analytics Platform</div>
+        <h1>Track health metrics and compare progress.</h1>
+        <p>For Kumu and Sasi: fixed profiles, daily health entries, BMI, walking, water, calories, sleep, screen time, wellness score, goals, weekly/monthly reports, and health recommendations.</p>
+        <button onclick="document.getElementById('profiles').scrollIntoView({behavior:'smooth'})">Set Profiles</button>
+        <button onclick="document.getElementById('entry').scrollIntoView({behavior:'smooth'})">Add Daily Data</button>
         <button class="secondary" onclick="fillDemo()">Load Demo</button>
       </div>
       <div class="quick glass">
         <div>
-          <div class="small">Couple Healthy Index</div>
+          <div class="small">Shared Wellness Score</div>
           <div class="score-big" id="combinedScore">0</div>
           <div class="bar"><div class="fill" id="combinedFill" style="width:0%"></div></div>
         </div>
-        <div class="tip" id="dailyTip">Add data to see premium recommendations.</div>
+        <div class="tip" id="dailyTip">Add data to see health insights.</div>
         <div>
-          <span class="pill">BMI</span><span class="pill">Goals</span><span class="pill">Reports</span><span class="pill">PWA Install</span>
+          <span class="pill">Fixed Height</span><span class="pill">BMI</span><span class="pill">Goals</span><span class="pill">Reports</span><span class="pill">PWA Install</span>
         </div>
       </div>
     </section>
 
     <section class="grid">
+      <div class="card span4" id="profiles">
+        <h2>Profile Setup</h2>
+        <p class="small">Set height and goal weight once. Daily BMI will use this fixed height.</p>
+        <h3>Kumu</h3>
+        <div class="row">
+          <div><label>Height (cm)</label><input type="number" id="kumuHeight" step="0.1"></div>
+          <div><label>Goal Weight (kg)</label><input type="number" id="kumuGoal" step="0.1"></div>
+        </div>
+        <h3>Sasi</h3>
+        <div class="row">
+          <div><label>Height (cm)</label><input type="number" id="sasiHeight" step="0.1"></div>
+          <div><label>Goal Weight (kg)</label><input type="number" id="sasiGoal" step="0.1"></div>
+        </div>
+        <button onclick="saveProfiles()">Save Profiles</button>
+      </div>
+
       <div class="card span4" id="entry">
         <h2>Daily Entry</h2>
         <div class="row">
@@ -113,11 +141,7 @@
           <div><label>Person</label><select id="person"><option value="Kumu">Kumu</option><option value="Sasi">Sasi</option></select></div>
         </div>
         <div class="row">
-          <div><label>Height (cm)</label><input type="number" id="height" step="0.1" placeholder="170"></div>
           <div><label>Body Weight (kg)</label><input type="number" id="weight" step="0.1" placeholder="75"></div>
-        </div>
-        <div class="row">
-          <div><label>Goal Weight (kg)</label><input type="number" id="goalWeight" step="0.1" placeholder="70"></div>
           <div><label>Walk Distance (km)</label><input type="number" id="walk" step="0.1" placeholder="4.5"></div>
         </div>
         <div class="row">
@@ -130,22 +154,22 @@
         </div>
         <label>Food Eaten</label><textarea id="food" placeholder="Rice, chicken, salad, tea..."></textarea>
         <button onclick="saveEntry()">Save Entry</button>
-        <button class="danger" onclick="clearAll()">Clear All</button>
+        <button class="danger" onclick="clearAll()">Clear All Data</button>
       </div>
 
-      <div class="card span8">
-        <h2>Premium Dashboard Comparison</h2>
-        <div class="kpis">
-          <div class="kpi"><div class="num" id="kumuScore">0</div><div class="lbl">Kumu Index</div></div>
-          <div class="kpi"><div class="num" id="sasiScore">0</div><div class="lbl">Sasi Index</div></div>
-          <div class="kpi"><div class="num" id="winner">-</div><div class="lbl">Better Balance</div></div>
+      <div class="card span4">
+        <h2>Dashboard Summary</h2>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="num" id="kumuScore">0</div><div class="lbl">Kumu Wellness</div></div>
+          <div class="kpi"><div class="num" id="sasiScore">0</div><div class="lbl">Sasi Wellness</div></div>
+          <div class="kpi"><div class="num" id="topPerformer">-</div><div class="lbl">Top Performer</div></div>
           <div class="kpi"><div class="num" id="entries">0</div><div class="lbl">Total Entries</div></div>
         </div>
         <div id="personCards"></div>
       </div>
 
       <div class="card span6">
-        <h2>Healthy Index Trend</h2>
+        <h2>Wellness Score Trend</h2>
         <canvas id="scoreChart" width="900" height="320"></canvas>
       </div>
       <div class="card span6">
@@ -159,7 +183,7 @@
       </div>
 
       <div class="card span7">
-        <h2>Premium AI-Style Recommendations</h2>
+        <h2>Health Insights & Recommendations</h2>
         <div id="recommendations"></div>
       </div>
 
@@ -171,7 +195,7 @@
         </div>
         <div id="dailyReport">
           <div style="overflow:auto">
-            <table><thead><tr><th>Date</th><th>Person</th><th>Weight</th><th>BMI</th><th>Walk</th><th>Water</th><th>Calories</th><th>Sleep</th><th>Screen</th><th>Index</th><th>Food</th></tr></thead><tbody id="history"></tbody></table>
+            <table><thead><tr><th>Date</th><th>Person</th><th>Weight</th><th>BMI</th><th>Walk</th><th>Water</th><th>Calories</th><th>Sleep</th><th>Screen</th><th>Score</th><th>Food</th></tr></thead><tbody id="history"></tbody></table>
           </div>
         </div>
         <div id="weeklyReport" class="hidden"></div>
@@ -182,9 +206,29 @@
 
 <script>
 const $ = id => document.getElementById(id);
-let data = JSON.parse(localStorage.getItem("kumuSasiPremiumHealthData") || "[]");
+let data = JSON.parse(localStorage.getItem("sharedHealthDashboardData") || "[]");
+let profiles = JSON.parse(localStorage.getItem("sharedHealthProfiles") || '{"Kumu":{"height":162,"goalWeight":58},"Sasi":{"height":174,"goalWeight":76}}');
 $("date").valueAsDate = new Date();
 
+function loadProfiles(){
+  $("kumuHeight").value = profiles.Kumu.height || "";
+  $("kumuGoal").value = profiles.Kumu.goalWeight || "";
+  $("sasiHeight").value = profiles.Sasi.height || "";
+  $("sasiGoal").value = profiles.Sasi.goalWeight || "";
+}
+function saveProfiles(){
+  profiles = {
+    Kumu:{height:+$("kumuHeight").value, goalWeight:+$("kumuGoal").value},
+    Sasi:{height:+$("sasiHeight").value, goalWeight:+$("sasiGoal").value}
+  };
+  localStorage.setItem("sharedHealthProfiles", JSON.stringify(profiles));
+  data = data.map(e => recalcEntry(e));
+  localStorage.setItem("sharedHealthDashboardData", JSON.stringify(data));
+  render();
+  alert("Profiles saved.");
+}
+function heightFor(person){ return profiles[person]?.height || 0; }
+function goalFor(person){ return profiles[person]?.goalWeight || 0; }
 function bmi(weight,height){ return height ? +(weight / Math.pow(height/100,2)).toFixed(1) : 0; }
 function bmiStatus(b){ if(!b) return "-"; if(b<18.5) return "Under"; if(b<25) return "Normal"; if(b<30) return "Over"; return "High"; }
 function healthyIndex(e){
@@ -194,54 +238,63 @@ function healthyIndex(e){
   score += Math.max(0, 1 - Math.abs(e.sleep - 8) / 4) * 22;
   score += Math.max(0, 1 - Math.max(e.screen - 3, 0) / 7) * 14;
   score += Math.max(0, 1 - Math.abs(e.calories - 2100) / 1200) * 16;
-  const b = bmi(e.weight,e.height);
+  const b = bmi(e.weight,heightFor(e.person));
   score += b ? Math.max(0, 1 - Math.abs(b - 22) / 10) * 10 : 0;
   return Math.round(Math.max(0, Math.min(100, score)));
+}
+function recalcEntry(e){
+  e.height = heightFor(e.person);
+  e.goalWeight = goalFor(e.person);
+  e.bmi = bmi(e.weight,e.height);
+  e.score = healthyIndex(e);
+  return e;
 }
 function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0; }
 function byPerson(person){ return data.filter(x=>x.person===person); }
 function latest(person){ return byPerson(person).sort((a,b)=>new Date(b.date)-new Date(a.date))[0]; }
 
 function saveEntry(){
+  const person = $("person").value;
+  if(!heightFor(person)){ alert("Please save profile height first."); return; }
   const e = {
-    date:$("date").value, person:$("person").value, height:+$("height").value, weight:+$("weight").value,
-    goalWeight:+$("goalWeight").value, walk:+$("walk").value, water:+$("water").value, calories:+$("calories").value,
+    date:$("date").value, person, weight:+$("weight").value,
+    walk:+$("walk").value, water:+$("water").value, calories:+$("calories").value,
     sleep:+$("sleep").value, screen:+$("screen").value, food:$("food").value.trim()
   };
-  if(!e.date || !e.weight || !e.height || !e.calories){ alert("Please enter date, height, weight and calories."); return; }
-  e.bmi = bmi(e.weight,e.height); e.score = healthyIndex(e);
-  data.push(e);
-  localStorage.setItem("kumuSasiPremiumHealthData", JSON.stringify(data));
-  document.querySelectorAll("input[type=number], textarea").forEach(x=>x.value="");
+  if(!e.date || !e.weight || !e.calories){ alert("Please enter date, weight and calories."); return; }
+  data.push(recalcEntry(e));
+  localStorage.setItem("sharedHealthDashboardData", JSON.stringify(data));
+  document.querySelectorAll("#entry input[type=number], #entry textarea").forEach(x=>x.value="");
   render();
 }
 function clearAll(){
-  if(confirm("Clear all saved health data from this browser?")){
-    data=[]; localStorage.removeItem("kumuSasiPremiumHealthData"); render();
+  if(confirm("Clear all saved daily health data from this browser? Profiles will stay.")){
+    data=[]; localStorage.removeItem("sharedHealthDashboardData"); render();
   }
 }
-function toggleTheme(){
-  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-}
+function toggleTheme(){ document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; }
 function fillDemo(){
+  profiles = {Kumu:{height:162,goalWeight:58}, Sasi:{height:174,goalWeight:76}};
+  localStorage.setItem("sharedHealthProfiles", JSON.stringify(profiles));
+  loadProfiles();
   data = [
-    {date:"2026-06-10",person:"Kumu",height:162,weight:61,goalWeight:58,walk:4.2,water:2.4,calories:1900,sleep:7.5,screen:4.5,food:"Oats, fish, rice, fruit"},
-    {date:"2026-06-10",person:"Sasi",height:174,weight:82,goalWeight:76,walk:3.2,water:2.0,calories:2300,sleep:6.4,screen:7,food:"Rice, chicken curry, tea"},
-    {date:"2026-06-11",person:"Kumu",height:162,weight:60.8,goalWeight:58,walk:5.1,water:2.8,calories:1850,sleep:8.0,screen:3.8,food:"Salad, soup, eggs"},
-    {date:"2026-06-11",person:"Sasi",height:174,weight:81.7,goalWeight:76,walk:5.6,water:2.6,calories:2120,sleep:7.3,screen:5.2,food:"Protein meal, vegetables"},
-    {date:"2026-06-12",person:"Kumu",height:162,weight:60.6,goalWeight:58,walk:3.8,water:2.1,calories:2050,sleep:6.9,screen:5.8,food:"Rice, pasta, tea"},
-    {date:"2026-06-12",person:"Sasi",height:174,weight:81.4,goalWeight:76,walk:6.4,water:3.1,calories:2050,sleep:7.8,screen:4.1,food:"Eggs, rice, vegetables"}
-  ].map(e=>({...e,bmi:bmi(e.weight,e.height),score:healthyIndex(e)}));
-  localStorage.setItem("kumuSasiPremiumHealthData", JSON.stringify(data)); render();
+    {date:"2026-06-10",person:"Kumu",weight:61,walk:4.2,water:2.4,calories:1900,sleep:7.5,screen:4.5,food:"Oats, fish, rice, fruit"},
+    {date:"2026-06-10",person:"Sasi",weight:82,walk:3.2,water:2.0,calories:2300,sleep:6.4,screen:7,food:"Rice, chicken curry, tea"},
+    {date:"2026-06-11",person:"Kumu",weight:60.8,walk:5.1,water:2.8,calories:1850,sleep:8.0,screen:3.8,food:"Salad, soup, eggs"},
+    {date:"2026-06-11",person:"Sasi",weight:81.7,walk:5.6,water:2.6,calories:2120,sleep:7.3,screen:5.2,food:"Protein meal, vegetables"},
+    {date:"2026-06-12",person:"Kumu",weight:60.6,walk:3.8,water:2.1,calories:2050,sleep:6.9,screen:5.8,food:"Rice, pasta, tea"},
+    {date:"2026-06-12",person:"Sasi",weight:81.4,walk:6.4,water:3.1,calories:2050,sleep:7.8,screen:4.1,food:"Eggs, rice, vegetables"}
+  ].map(recalcEntry);
+  localStorage.setItem("sharedHealthDashboardData", JSON.stringify(data)); render();
 }
-
 function render(){
+  data = data.map(recalcEntry);
   const kumu = byPerson("Kumu"), sasi = byPerson("Sasi");
   const ks = Math.round(avg(kumu.map(x=>x.score))), ss = Math.round(avg(sasi.map(x=>x.score)));
   $("kumuScore").textContent = ks || 0; $("sasiScore").textContent = ss || 0;
   const combined = Math.round(avg(data.map(x=>x.score))) || 0;
   $("combinedScore").textContent = combined; $("combinedFill").style.width = combined + "%";
-  $("entries").textContent = data.length; $("winner").textContent = ks===ss ? "Tie" : (ks>ss ? "Kumu" : "Sasi");
+  $("entries").textContent = data.length; $("topPerformer").textContent = ks===ss ? "Tie" : (ks>ss ? "Kumu" : "Sasi");
   $("dailyTip").textContent = makeTip(latest("Kumu"), latest("Sasi"));
   $("personCards").innerHTML = ["Kumu","Sasi"].map(p => personCard(p)).join("");
   $("goals").innerHTML = ["Kumu","Sasi"].map(p => goalCard(p)).join("");
@@ -257,40 +310,41 @@ function personCard(p){
   const arr = byPerson(p), l = latest(p), s = Math.round(avg(arr.map(x=>x.score))) || 0, cls = p==="Kumu" ? "p2":"p1";
   const b = l ? l.bmi : 0;
   return `<div class="person"><div style="display:flex;gap:12px;align-items:center"><div class="avatar ${cls}">${p[0]}</div>
-    <div><b>${p}</b><div class="small">${arr.length} entries • Latest ${l?l.date:"No data"} • BMI ${b||"-"} ${bmiStatus(b)}</div>
+    <div><b>${p}</b><div class="small">${arr.length} entries • Height ${heightFor(p)||"-"} cm • Latest ${l?l.date:"No data"} • BMI ${b||"-"} ${bmiStatus(b)}</div>
     <div class="bar"><div class="fill" style="width:${s}%"></div></div></div></div><div style="font-size:28px;font-weight:950">${s}</div></div>`;
 }
 function goalCard(p){
-  const l=latest(p); if(!l) return `<div class="goalbox" style="margin-bottom:10px">${p}: Add data to calculate goal.</div>`;
-  const diff = +(l.weight - l.goalWeight).toFixed(1);
-  const direction = diff>0 ? `${diff} kg to lose` : diff<0 ? `${Math.abs(diff)} kg below goal` : "Goal reached";
-  const progress = l.goalWeight ? Math.max(0, Math.min(100, 100 - Math.abs(diff)*8)) : 0;
-  return `<div class="goalbox" style="margin-bottom:10px"><b>${p}</b><br><span class="small">Current ${l.weight} kg • Goal ${l.goalWeight} kg • ${direction}</span>
+  const l=latest(p), goal=goalFor(p);
+  if(!l) return `<div class="goalbox" style="margin-bottom:10px"><b>${p}</b><br><span class="small">Height ${heightFor(p)||"-"} cm • Goal ${goal||"-"} kg • Add daily data to calculate progress.</span></div>`;
+  const diff = +(l.weight - goal).toFixed(1);
+  const direction = diff>0 ? `${diff} kg above goal` : diff<0 ? `${Math.abs(diff)} kg below goal` : "Goal reached";
+  const progress = goal ? Math.max(0, Math.min(100, 100 - Math.abs(diff)*8)) : 0;
+  return `<div class="goalbox" style="margin-bottom:10px"><b>${p}</b><br><span class="small">Current ${l.weight} kg • Goal ${goal} kg • ${direction}</span>
   <div class="bar"><div class="fill" style="width:${progress}%"></div></div></div>`;
 }
 function makeTip(k,s){
-  if(!data.length) return "Add data to see premium recommendations.";
+  if(!data.length) return "Add data to see health insights.";
   let best = [];
   [k,s].forEach(e=>{
     if(!e)return;
-    if(e.water < 2.2) best.push(`${e.person}: drink more water today.`);
+    if(e.water < 2.2) best.push(`${e.person}: increase water intake.`);
     if(e.sleep < 7) best.push(`${e.person}: sleep needs improvement.`);
     if(e.screen > 6) best.push(`${e.person}: reduce screen time before bed.`);
     if(e.walk < 4) best.push(`${e.person}: add a 20-minute walk.`);
   });
-  return best.length ? best.slice(0,2).join(" ") : "Excellent balance today. Keep the same rhythm.";
+  return best.length ? best.slice(0,2).join(" ") : "Excellent balance. Keep the same rhythm.";
 }
 function recommendations(){
   const out=[];
   ["Kumu","Sasi"].forEach(p=>{
     const l=latest(p); if(!l)return;
-    if(l.bmi>=25) out.push(`🔥 ${p}: BMI is ${l.bmi}. Focus on calorie control, walking, protein, vegetables, and avoid sugary drinks.`);
+    if(l.bmi>=25) out.push(`🔥 ${p}: BMI is ${l.bmi}. Focus on calorie control, walking, protein, vegetables, and avoiding sugary drinks.`);
     if(l.bmi<18.5 && l.bmi>0) out.push(`🍽️ ${p}: BMI is low. Add balanced calories with protein, nuts, eggs, milk, rice, and strength training.`);
     if(l.sleep<7) out.push(`🌙 ${p}: Sleep is ${l.sleep}h. Target 7–8 hours and reduce screen time 1 hour before bed.`);
     if(l.water<2.5) out.push(`💧 ${p}: Water intake is ${l.water}L. Try to reach 2.5–3L depending on body needs and weather.`);
     if(l.walk<5) out.push(`🚶 ${p}: Walking is ${l.walk}km. A good target is 5–6km or 8,000–10,000 steps.`);
   });
-  if(!out.length && data.length) out.push("✅ Both are doing well. Keep meals balanced, sleep consistent, and screen time controlled.");
+  if(!out.length && data.length) out.push("✅ Both profiles are doing well. Keep meals balanced, sleep consistent, and screen time controlled.");
   return out;
 }
 function keyFor(e,type){
@@ -304,7 +358,7 @@ function summaryTable(type){
   const groups={};
   data.forEach(e=>{ const k=keyFor(e,type)+" "+e.person; if(!groups[k])groups[k]=[]; groups[k].push(e); });
   const rows=Object.entries(groups).sort().map(([k,arr])=>`<tr><td>${k}</td><td>${arr.length}</td><td>${avg(arr.map(x=>x.weight)).toFixed(1)}</td><td>${avg(arr.map(x=>x.bmi)).toFixed(1)}</td><td>${avg(arr.map(x=>x.walk)).toFixed(1)}</td><td>${avg(arr.map(x=>x.water)).toFixed(1)}</td><td>${Math.round(avg(arr.map(x=>x.calories)))}</td><td>${avg(arr.map(x=>x.sleep)).toFixed(1)}</td><td>${avg(arr.map(x=>x.screen)).toFixed(1)}</td><td>${Math.round(avg(arr.map(x=>x.score)))}</td></tr>`).join("");
-  return `<div style="overflow:auto"><table><thead><tr><th>${type==="week"?"Week":"Month"} & Person</th><th>Days</th><th>Avg Weight</th><th>Avg BMI</th><th>Avg Walk</th><th>Avg Water</th><th>Avg Calories</th><th>Avg Sleep</th><th>Avg Screen</th><th>Avg Index</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div style="overflow:auto"><table><thead><tr><th>${type==="week"?"Week":"Month"} & Person</th><th>Days</th><th>Avg Weight</th><th>Avg BMI</th><th>Avg Walk</th><th>Avg Water</th><th>Avg Calories</th><th>Avg Sleep</th><th>Avg Screen</th><th>Avg Score</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function setReport(id,el){
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active")); el.classList.add("active");
@@ -316,21 +370,21 @@ function drawScoreChart(){
   const dates=[...new Set(data.map(x=>x.date))].sort(); drawAxes(ctx,c,dates);
   ["Kumu","Sasi"].forEach((p,pi)=>{
     const pts=dates.map(d=>{const es=data.filter(x=>x.date===d&&x.person===p);return es.length?avg(es.map(x=>x.score)):null});
-    ctx.beginPath(); ctx.lineWidth=4; ctx.strokeStyle=pi? "#5ddcff":"#ff6aa2";
+    ctx.beginPath(); ctx.lineWidth=4; ctx.strokeStyle=pi? "#5ddcff":"#66e3a3";
     pts.forEach((v,i)=>{ if(v==null)return; const x=60+i*((c.width-100)/Math.max(dates.length-1,1)); const y=c.height-40-(v/100)*(c.height-80); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
     ctx.stroke();
   });
-  label(ctx,"Kumu",c.width-160,28,"#ff6aa2"); label(ctx,"Sasi",c.width-92,28,"#5ddcff");
+  label(ctx,"Kumu",c.width-160,28,"#66e3a3"); label(ctx,"Sasi",c.width-92,28,"#5ddcff");
 }
 function drawHabitChart(){
   const c=$("habitChart"), ctx=c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
-  const metrics=[["Walk km","walk",6],["Water L","water",3],["Sleep h","sleep",8],["Screen h","screen",8],["Index","score",100]];
+  const metrics=[["Walk km","walk",6],["Water L","water",3],["Sleep h","sleep",8],["Screen h","screen",8],["Score","score",100]];
   ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text'); ctx.font="14px Arial";
   metrics.forEach((m,i)=>{
     const y=42+i*53; ctx.fillText(m[0],20,y+8);
     ["Kumu","Sasi"].forEach((p,j)=>{
       const val=avg(byPerson(p).map(x=>x[m[1]])); const w=Math.min(val/m[2],1)*500;
-      ctx.fillStyle=j?"#5ddcff":"#ff6aa2"; ctx.fillRect(135,y+j*21,w,15);
+      ctx.fillStyle=j?"#5ddcff":"#66e3a3"; ctx.fillRect(135,y+j*21,w,15);
       ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text'); ctx.fillText(val?val.toFixed(1):"0",655,y+13+j*21);
     });
   });
@@ -344,12 +398,12 @@ function drawAxes(ctx,c,dates){
 }
 function label(ctx,t,x,y,color){ctx.fillStyle=color;ctx.font="bold 14px Arial";ctx.fillText(t,x,y)}
 function exportCSV(){
-  const rows=[["Date","Person","Height","Weight","GoalWeight","BMI","Walk","Water","Calories","Sleep","Screen","HealthyIndex","Food"],...data.map(e=>[e.date,e.person,e.height,e.weight,e.goalWeight,e.bmi,e.walk,e.water,e.calories,e.sleep,e.screen,e.score,e.food])];
+  const rows=[["Date","Person","Height","Weight","GoalWeight","BMI","Walk","Water","Calories","Sleep","Screen","WellnessScore","Food"],...data.map(e=>[e.date,e.person,e.height,e.weight,e.goalWeight,e.bmi,e.walk,e.water,e.calories,e.sleep,e.screen,e.score,e.food])];
   const csv=rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="kumu_sasi_premium_health_data.csv"; a.click();
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="shared_health_dashboard_data.csv"; a.click();
 }
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("service-worker.js").catch(()=>{}); }
-render();
+loadProfiles(); render();
 </script>
 </body>
 </html>
